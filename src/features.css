@@ -1,0 +1,156 @@
+/* Темная шоколадная тема */
+:root[data-theme="dark"] {
+  --bg: #29180f;
+  --surface: #3b271b;
+  --text: #fff4e7;
+  --muted: #dcc3aa;
+  --header: #201108;
+  --accent: #f0d2af;
+  --accent-hover: #ffe4c5;
+  --wine: #642332;
+  --border: #805942;
+  --hero: #341a0b;
+  --hero-text: #fff4e7;
+  --good: #b6d59c;
+  --bad: #ffb6a8;
+}
+
+/* Кнопка переключения темы */
+.theme-toggle {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid #e6d1bc;
+  border-radius: 9px;
+  background: transparent;
+  color: #fff8ed;
+}
+
+.theme-toggle:hover {
+  background: #ffffff19;
+}
+
+/* Сердечко в карточке */
+.product-card {
+  position: relative;
+}
+
+.favorite-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface);
+  color: var(--accent);
+
+  font-size: 26px;
+  line-height: 1;
+}
+
+.favorite-toggle:hover {
+  background: var(--bg);
+}
+
+.favorite-toggle.is-favorite {
+  color: var(--wine);
+}
+
+/* Избранное в темной теме */
+:root[data-theme="dark"] .favorite-toggle {
+  background: #f0d2af;
+  color: #70452f;
+  border-color: #f0d2af;
+}
+
+:root[data-theme="dark"] .favorite-toggle.is-favorite {
+  color: #642332;
+}
+
+/* Основные кнопки в темной теме */
+:root[data-theme="dark"] .button-primary {
+  background: #f0d2af;
+  color: #321c10;
+}
+
+:root[data-theme="dark"] .button-primary:hover {
+  background: #ffe4c5;
+}
+
+/* Кнопки с рамкой */
+:root[data-theme="dark"] .button-outline {
+  color: #f0d2af;
+  border-color: #a77c5e;
+}
+
+:root[data-theme="dark"] .button-outline:hover {
+  background: #503525;
+}
+
+/* Актуальные цены */
+:root[data-theme="dark"] .product-price strong,
+:root[data-theme="dark"] .detail-price strong {
+  color: #f0d2af;
+}
+
+/* Категории товаров */
+:root[data-theme="dark"] .category-chip {
+  background: #f0d2af;
+  color: #321c10;
+  border-color: #f0d2af;
+}
+
+/* Скидки оставляем бордовыми */
+:root[data-theme="dark"] .discount-chip {
+  background: #642332;
+  color: #fff4e7;
+  border-color: #9f6372;
+}
+
+/* Выделение текущей страницы в меню */
+:root[data-theme="dark"] .site-nav a.active {
+  color: #f0d2af;
+}
+
+/* Поля ввода */
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #ccb49e;
+  opacity: 1;
+}
+
+:root[data-theme="dark"] input:focus,
+:root[data-theme="dark"] select:focus,
+:root[data-theme="dark"] textarea:focus {
+  outline-color: #f0d2af;
+}
+
+/* Дополнительное выделение элементов */
+:root[data-theme="dark"] .cart-badge {
+  background: #f0d2af;
+  color: #321c10;
+}
+
+/* Баннер на главной */
+:root[data-theme="dark"] .hero-panel {
+  background: #341a0b;
+}
+
+/* Светлая кнопка баннера */
+:root[data-theme="dark"] .button-hero {
+  background: #f0d2af;
+  color: #321c10;
+}
+
+:root[data-theme="dark"] .button-hero:hover {
+  background: #ffe4c5;
+}

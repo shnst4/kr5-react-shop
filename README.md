@@ -1,16 +1,17 @@
-# React + Vite
+# Напиточная - КР №5 (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Тема:** Компонентная frontend-разработка на React с подготовкой к подключению backend API.
+**Проект:** учебный интернет-магазин напитков, продолжающий КР №4 «Напиточная».
 
-Currently, two official plugins are available:
+## Структура проекта
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/main.jsx` подключение React, BrowserRouter и контекстов.
+- `src/App.jsx` общий макет и маршруты.
+- `src/components/` Header, Footer, ProductCard, ProductList, CatalogControls, FormField, StatusPanel.
+- `src/pages/` компоненты страниц.
+- `src/context/CartContext.jsx` состояние корзины и синхронизация с localStorage.
+- `src/context/ThemeContext.jsx` переключение тёмной/светлой темы.
+- `src/hooks/useProducts.js` загрузка каталога через `useEffect`.
+- `src/api/productsApi.js` отдельный API/mock-слой с `getProducts()` и `getProductById()`.
+- `src/utils/` расчёт скидок, сортировка, валидация, работа с localStorage.
+- `src/App.css`, `src/index.css` оформление и адаптивность.

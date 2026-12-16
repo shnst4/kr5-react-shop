@@ -1,38 +1,43 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from "react";
 
-const ThemeContext = createContext(null)
+const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('shop-theme') === 'dark' ? 'dark' : 'light'
+      return localStorage.getItem("shop-theme") === "dark" ? "dark" : "light";
     } catch {
-      return 'light'
+      return "light";
     }
-  })
+  });
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
+    document.documentElement.dataset.theme = theme;
+
     try {
-      localStorage.setItem('shop-theme', theme)
+      localStorage.setItem("shop-theme", theme);
     } catch {
-      // При запрете localStorage тема всё равно переключается.
+      // Без localStorage тема продолжит переключаться до перезагрузки.
     }
-  }, [theme])
+  }, [theme]);
 
   function toggleTheme() {
-    setTheme((current) => current === 'dark' ? 'light' : 'dark')
+    setTheme((previous) => (previous === "dark" ? "light" : "dark"));
   }
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
-  )
+  );
 }
 
 export function useTheme() {
-  const context = useContext(ThemeContext)
-  if (!context) throw new Error('useTheme нужно использовать внутри ThemeProvider')
-  return context
+  const context = useContext(ThemeContext);
+
+  if (!context) {
+    throw new Error("useTheme нужно использовать внутри ThemeProvider");
+  }
+
+  return context;
 }
